@@ -1,6 +1,10 @@
-"use client"
-import Generate from "@/components/GenerateClient"
+import { Suspense } from "react"
+import Generate from "@/components/Generate"
 
 export default function Page() {
-  return <Generate />
+  return (
+    <Suspense fallback={<div className="text-center mt-10">Loading...</div>}>
+      <Generate />
+    </Suspense>
+  )
 }
