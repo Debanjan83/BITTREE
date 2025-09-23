@@ -38,7 +38,7 @@ const Generate = () => {
         }
 
         try {
-            const res = await fetch("http://localhost:3000/api/add", requestOptions)
+            const res = await fetch(`${process.env.NEXT_PUBLIC_HOST}/api/add`, requestOptions)
             const result = await res.json()
             if (result.success) {
                 toast.success(result.message)
