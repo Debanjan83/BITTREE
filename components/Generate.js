@@ -1,10 +1,9 @@
 "use client"
 
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { ToastContainer, toast } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
-import { useSearchParams } from 'next/navigation'
 
 const Generate = () => {
     const searchParams = useSearchParams()
@@ -25,20 +24,14 @@ const Generate = () => {
     const submitLinks = async () => {
         if (!handle || !pic || !links[0].linktext) return
 
-        const myHeaders = new Headers()
-        myHeaders.append("Content-Type", "application/json")
-
         const raw = JSON.stringify({ links, handle, pic, desc })
 
-        const requestOptions = {
-            method: "POST",
-            headers: myHeaders,
-            body: raw,
-            redirect: "follow",
-        }
-
         try {
-            const res = await fetch(`${process.env.NEXT_PUBLIC_HOST}/api/add`, requestOptions)
+            const res = await fetch(`${process.env.NEXT_PUBLIC_HOST}/api/add`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: raw,
+            })
             const result = await res.json()
             if (result.success) {
                 toast.success(result.message)
@@ -57,18 +50,20 @@ const Generate = () => {
 
     return (
         <div className="relative min-h-screen bg-gradient-to-br from-purple-100 via-pink-100 to-yellow-100 overflow-hidden">
-            <div className="absolute top-[-100px] left-[-100px] w-96 h-96 bg-pink-300 opacity-30 rounded-full filter blur-3xl animate-blob"></div>
-            <div className="absolute bottom-[-80px] right-[-80px] w-96 h-96 bg-purple-300 opacity-30 rounded-full filter blur-3xl animate-blob animation-delay-2000"></div>
-            <div className="absolute top-[30%] right-[-120px] w-96 h-96 bg-yellow-300 opacity-30 rounded-full filter blur-3xl animate-blob animation-delay-4000"></div>
+            <div className="absolute top-[-60px] left-[-60px] w-56 h-56 md:w-96 md:h-96 bg-pink-300 opacity-30 rounded-full filter blur-3xl animate-blob"></div>
+            <div className="absolute bottom-[-40px] right-[-40px] w-56 h-56 md:w-96 md:h-96 bg-purple-300 opacity-30 rounded-full filter blur-3xl animate-blob animation-delay-2000"></div>
+            <div className="absolute top-[25%] right-[-60px] w-56 h-56 md:w-96 md:h-96 bg-yellow-300 opacity-30 rounded-full filter blur-3xl animate-blob animation-delay-4000"></div>
 
-            <div className="relative z-10 container mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-2 gap-10 items-center pl-20">
-                <div className="bg-white/90 backdrop-blur-md rounded-3xl p-8 shadow-xl flex flex-col gap-8">
-                    <h1 className="text-4xl font-bold text-gray-800 text-center md:text-left">
+            <div className="relative z-10 container mx-auto px-4 sm:px-8 md:px-12 py-26 md:py-0 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                <div className="bg-white/90 backdrop-blur-md rounded-2xl md:rounded-3xl p-6 md:p-8 shadow-xl flex flex-col gap-8">
+                    <h1 className="text-3xl md:text-4xl font-bold text-gray-800 text-center md:text-left">
                         Create Your BitTree
                     </h1>
 
                     <div className="flex flex-col gap-3">
-                        <h2 className="text-xl font-semibold text-gray-700">Step 1: Claim your Handle</h2>
+                        <h2 className="text-lg md:text-xl font-semibold text-gray-700">
+                            Step 1: Claim your Handle
+                        </h2>
                         <input
                             value={handle}
                             onChange={(e) => setHandle(e.target.value)}
@@ -78,7 +73,9 @@ const Generate = () => {
                     </div>
 
                     <div className="flex flex-col gap-3">
-                        <h2 className="text-xl font-semibold text-gray-700">Step 2: Add Links</h2>
+                        <h2 className="text-lg md:text-xl font-semibold text-gray-700">
+                            Step 2: Add Links
+                        </h2>
                         {links.map((item, index) => (
                             <div key={index} className="flex flex-col sm:flex-row gap-3">
                                 <input
@@ -104,7 +101,9 @@ const Generate = () => {
                     </div>
 
                     <div className="flex flex-col gap-3">
-                        <h2 className="text-xl font-semibold text-gray-700">Step 3: Add Picture & Description</h2>
+                        <h2 className="text-lg md:text-xl font-semibold text-gray-700">
+                            Step 3: Add Picture & Description
+                        </h2>
                         <input
                             value={pic}
                             onChange={(e) => setPic(e.target.value)}
@@ -131,7 +130,7 @@ const Generate = () => {
                     <img
                         src="/generate.png"
                         alt="Generate Your Links"
-                        className="w-full max-w-md object-contain rounded-3xl shadow-lg"
+                        className="w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg object-contain rounded-2xl md:rounded-3xl shadow-lg"
                     />
                 </div>
             </div>
